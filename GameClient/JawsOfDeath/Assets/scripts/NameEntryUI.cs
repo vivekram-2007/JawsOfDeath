@@ -47,6 +47,10 @@ public class NameEntryUI : MonoBehaviour
         }
 
         PlayerName = name;
+
+        // Send the name to the backend (the game still starts if the backend is offline).
+        if (ApiClient.Instance != null) ApiClient.Instance.RegisterPlayer(name);
+
         StartGame();
     }
 
