@@ -16,6 +16,8 @@ public class OrbPickup : MonoBehaviour
 
         hasFire = true;
 
+        if (GameStats.Instance != null) GameStats.Instance.OrbCollected();
+
         if (fireEffectPrefab != null)
         {
             bodyFire = Instantiate(fireEffectPrefab, other.transform);

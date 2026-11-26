@@ -42,6 +42,7 @@ public class BossHealth : MonoBehaviour
         {
             CurrentHealth = 0f;
             IsDead = true;
+            if (GameStats.Instance != null) GameStats.Instance.BossKilled();
             Destroy(gameObject);
         }
     }
