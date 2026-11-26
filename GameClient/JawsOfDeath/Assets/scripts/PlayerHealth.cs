@@ -68,6 +68,9 @@ public class PlayerHealth : MonoBehaviour
         {
             currentHealth = 0;
             lastDeathPosition = transform.position;
+
+            if (GameStats.Instance != null) GameStats.Instance.AddDeath(); // NEW
+
             if (OrbPickup.hasFire)
             {
                 PlaceDeathFire();
